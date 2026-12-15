@@ -1,0 +1,48 @@
+[project]
+name = "autoresearch-harness"
+version = "0.1.0"
+description = "Run a coding agent as an automated model search, and test whether what it finds holds up on data it never saw"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Annie Britton" }]
+requires-python = ">=3.12"
+keywords = ["autoresearch", "ai-agents", "model-selection", "overfitting", "reproducibility"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# The container images install these same four libraries: images/requirements.txt is
+# `uv export --no-default-groups --no-emit-project --format requirements-txt --frozen`.
+dependencies = [
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "scipy>=1.14",
+]
+
+[project.urls]
+Repository = "https://github.com/anniebritton/autoresearch-harness"
+Issues = "https://github.com/anniebritton/autoresearch-harness/issues"
+Changelog = "https://github.com/anniebritton/autoresearch-harness/blob/main/CHANGELOG.md"
+
+[project.scripts]
+autoresearch = "autoresearch.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autoresearch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

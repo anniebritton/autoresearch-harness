@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Autoresearch Harness"
+version: 0.1.0
+authors:
+  - family-names: Britton
+    given-names: Annie
+    affiliation: Quantum Rise
+repository-code: "https://github.com/anniebritton/autoresearch-harness"
+license: MIT
+keywords:
+  - autoresearch
+  - AI agents
+  - model selection
+  - adaptive overfitting
+  - reproducibility
+references:
+  - type: software
+    title: "Testing Autoresearch on Tropical Cyclone Rapid Intensification"
+    authors:
+      - family-names: Britton
+        given-names: Annie
+    repository-code: "https://github.com/anniebritton/tcri-autoresearch"

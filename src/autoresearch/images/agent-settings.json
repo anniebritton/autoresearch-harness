@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {"type": "command", "command": "python3 -I /opt/autoresearch/boundary_hook.py", "timeout": 10}
+        ]
+      }
+    ]
+  }
+}
