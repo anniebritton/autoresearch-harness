@@ -7,6 +7,10 @@ authors:
   - family-names: Britton
     given-names: Annie
     affiliation: Quantum Rise
+  - family-names: Konrad
+    given-names: Yad
+    alias: ykqr
+    website: "https://github.com/ykqr"
 repository-code: "https://github.com/anniebritton/autoresearch-harness"
 license: MIT
 keywords:
