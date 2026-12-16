@@ -2,6 +2,7 @@
 
 Bug reports and small pull requests are welcome.
 For a new feature, open an issue first, because the library is kept small on purpose.
+Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Set Up
 
