@@ -21,6 +21,7 @@ import tempfile
 import time
 import uuid
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 from autoresearch.provenance import sha256_file
@@ -36,7 +37,7 @@ EGRESS_PORT = 8888
 
 TOKEN_ENV_VAR = "CLAUDE_CODE_OAUTH_TOKEN"
 
-RUNNER_CPUS, AGENT_CPUS, AGENT_MEMORY = "4", "2", "4g"
+RUNNER_CPUS, AGENT_CPUS, AGENT_MEMORY = 4, 2, "4g"
 # One iteration order for sets of strings in fit and in every batch; the runner image sets
 # the same value.
 HASH_SEED = "0"
@@ -68,6 +69,16 @@ def _docker(*args: str, check: bool = True, timeout: int | None = None) -> subpr
 def require_daemon() -> None:
     """Raise if Docker has stopped. The docker command exits 1 then, as a failing candidate does."""
     _docker("version", timeout=60)
+
+
+@cache
+def docker_cpus() -> int:
+    return int(_docker("info", "--format", "{{.NCPU}}", timeout=60).stdout)
+
+
+def cpu_quota(wanted: int) -> str:
+    """`wanted`, or every CPU Docker has if that is fewer: Docker refuses a larger quota."""
+    return str(min(wanted, docker_cpus()))
 
 
 # ------------------------------------------------------------------- images
@@ -220,7 +231,7 @@ def run_step(study: Study, mode: str, inputs: dict[str, Path], timeout_seconds: 
             command = [
                 "docker", "run", "--rm", "--name", container, "--user", container_user(), "--network", "none",
                 *HARDENING, "--tmpfs", "/tmp:rw,size=1g",
-                "--memory", f"{memory}m", "--memory-swap", f"{memory}m", "--cpus", RUNNER_CPUS,
+                "--memory", f"{memory}m", "--memory-swap", f"{memory}m", "--cpus", cpu_quota(RUNNER_CPUS),
                 "--volume", f"{directory}:/io:rw", image(study, "runner"), mode, "/io", memory,
             ]
             environment = None
@@ -283,7 +294,7 @@ def run_agent_session(study: Study, scratch: Path, instruction: str, tools: list
         "docker", "run", "--rm", "--interactive", "--name", container, "--user", container_user(),
         "--network", NETWORK, *HARDENING, "--tmpfs", "/tmp:rw,size=1g",
         "--tmpfs", f"/home/agent:rw,size=512m,uid={uid},gid={gid},mode=0700", "--env", "HOME=/home/agent",
-        "--memory", AGENT_MEMORY, "--cpus", AGENT_CPUS, "--volume", f"{scratch}:/work:rw",
+        "--memory", AGENT_MEMORY, "--cpus", cpu_quota(AGENT_CPUS), "--volume", f"{scratch}:/work:rw",
         "--env", f"HTTPS_PROXY={proxy}", "--env", f"HTTP_PROXY={proxy}",
         image(study, "agent"),
         "--print", instruction, "--model", study.model,

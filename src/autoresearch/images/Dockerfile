@@ -33,8 +33,8 @@ USER agent
 WORKDIR /io
 # Fit and every prediction batch run in separate containers; a fixed hash seed gives
 # them one iteration order for sets of strings (containers.HASH_SEED). The thread counts
-# match the container's CPU quota (containers.RUNNER_CPUS), so a refit sums in the same
-# order whatever number of CPUs the Docker host reports.
+# equal containers.RUNNER_CPUS on every host, including one with fewer CPUs, so a refit
+# sums in the same order wherever it runs.
 ENV PYTHONHASHSEED=0 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 ENTRYPOINT ["python", "/opt/runner/candidate_runner.py"]
 

@@ -315,3 +315,11 @@ def test_a_missing_docker_command_is_a_host_failure(make_study, monkeypatch, tmp
         containers.run_step(make_study(), "fit", {}, 60, "docker")
     with pytest.raises(containers.ContainerError, match="not installed"):
         containers.require_daemon()
+
+
+@pytest.mark.parametrize(("available", "quota"), [(1, "1"), (2, "2"), (8, "4")])
+def test_the_cpu_quota_never_exceeds_what_docker_has(monkeypatch, available, quota):
+    """Docker refuses to start a container with a larger quota. The count is faked because a
+    test cannot change how many CPUs the Docker host has; CI runs the containers on a small host."""
+    monkeypatch.setattr(containers, "docker_cpus", lambda: available)
+    assert containers.cpu_quota(containers.RUNNER_CPUS) == quota

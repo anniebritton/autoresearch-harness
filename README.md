@@ -50,6 +50,7 @@ Subtracting the baseline's own change keeps a shift between the two partitions f
 ## Setup
 
 You need Python 3.12 or later, [uv](https://docs.astral.sh/uv/), and Docker (colima works).
+Each fit uses up to four CPUs; with fewer, fits take longer, so raise `fit_timeout_seconds` in the study file if they time out.
 Agent runs also need a Claude subscription.
 
 ```sh
