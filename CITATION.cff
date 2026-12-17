@@ -3,6 +3,7 @@ message: "If you use this software, please cite it as below."
 type: software
 title: "Autoresearch Harness"
 version: 0.1.0
+date-released: 2026-12-17
 authors:
   - family-names: Britton
     given-names: Annie

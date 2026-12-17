@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (Unreleased)
+## 0.1.0 (2026-12-17)
 
 First version, extracted from
 [tcri-autoresearch](https://github.com/anniebritton/tcri-autoresearch).
